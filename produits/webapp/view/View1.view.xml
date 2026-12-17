@@ -1,0 +1,27 @@
+<mvc:View controllerName="estiam.produits.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" displayBlock="true" height="100%">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <SearchField id="recherche" width="50%" placeholder="Rechercher un produit" search=".onSearch"/>
+            <Table id="tableProduits" items="{/Products}" growing="true" growingThreshold="20">
+                <columns>
+                    <Column><Text text="Produit"/></Column>
+                    <Column><Text text="Prix unitaire"/></Column>
+                    <Column><Text text="Stock"/></Column>
+                    <Column><Text text="En commande"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{ProductName}"/>
+                            <ObjectNumber number="{UnitPrice}" unit="USD"/>
+                            <ObjectStatus text="{UnitsInStock}"
+                                state="{= ${UnitsInStock} &lt; 10 ? 'Error' : (${UnitsInStock} &lt; 20 ? 'Warning' : 'Success') }"/>
+                            <Text text="{UnitsOnOrder}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
